@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Tracker</title>
+<link rel="stylesheet" href="style.css?v=3ccb580a3d">
+</head>
+<body class="viz-root" data-public="1">
+<header>
+  <h1>Strategy Tracker</h1>
+  <span class="conn" id="conn"><span class="dot" style="background:#555"></span>connecting…</span>
+  <span class="spacer"></span>
+  <span class="seg" id="srcSeg"></span>
+  <span class="seg" id="unitSeg"><button data-v="R" class="on">R</button><button data-v="%">%</button></span>
+  <label class="risk" title="Risk per trade, used to turn R into % of the account">Risk/trade
+    <input id="risk" type="number" min="0.01" step="0.05" value="1.00">%</label>
+</header>
+<main>
+  <section>
+    <div class="filters seg" id="gradeSeg"><button data-v="all" class="on">All</button><button data-v="BEST">Grade BEST</button>
+      <button data-v="DECENT">DECENT</button><button data-v="NOT TRADEABLE">NOT TRADEABLE</button></div>
+    <div id="list"><div class="empty">Loading…</div></div>
+  </section>
+  <section id="detail"><div class="empty">Loading…</div></section>
+</main>
+<footer class="panel" id="gradeNote">
+  <h3>Grade and status: how to read them together</h3>
+  <p><b>Grade</b> (BEST / DECENT / NOT TRADEABLE): is the strategy worth trading at all? It comes from the full backtest and doesn't change with new trades.</p>
+  <p><b>Status</b> (Best / Good / Warning / Critical): is it behaving normally right now, compared with its own past? It changes as trades come in.</p>
+  <p>So a <b>BEST</b> strategy can show <b>Warning</b>: a strong strategy in a weak patch. A <b>NOT TRADEABLE</b> strategy can show <b>Good</b>: its edge is still weak, and nothing has changed.</p>
+  <p>Check the grade first, then the status. Critical means review the strategy, not switch it off automatically.</p>
+</footer>
+<script src="app.js?v=e27e367062"></script>
+</body>
+</html>
